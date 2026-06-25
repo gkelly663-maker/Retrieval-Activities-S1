@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forces — Retrieval Practice | CCEA Double Award Science</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #d6daea;
+  --text: #1a1f3a;
+  --muted: #5a6080;
+  --correct: #1a8f5f;
+  --wrong: #c0392b;
+  --correct-bg: rgba(26,143,95,0.09);
+  --wrong-bg: rgba(192,57,43,0.09);
+
+  --t1: #2563eb;
+  --t1-bg: rgba(37,99,235,0.07);
+  --t2: #b45309;
+  --t2-bg: rgba(180,83,9,0.07);
+  --t3: #7c3aed;
+  --t3-bg: rgba(124,58,237,0.07);
+  --t4: #b91c1c;
+  --t4-bg: rgba(185,28,28,0.07);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  min-height:100vh;
+  padding:0 0 80px;
+}
+
+header{
+  background:var(--surface);
+  border-bottom:2px solid var(--border);
+  padding:18px 32px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:20;
+  flex-wrap:wrap;
+  box-shadow:0 2px 8px rgba(0,0,0,0.07);
+}
+.hdr-badge{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--t1);background:rgba(37,99,235,.10);
+  padding:3px 8px;border-radius:3px;font-weight:700;
+}
+header h1{font-size:1.2rem;font-weight:700;color:var(--text)}
+.score-pill{
+  margin-left:auto;
+  font-family:'Space Mono',monospace;font-size:.82rem;
+  color:var(--correct);background:rgba(26,143,95,.10);
+  padding:5px 14px;border-radius:20px;
+  border:1px solid rgba(26,143,95,.30);
+  white-space:nowrap;font-weight:700;
+}
+
+.intro{max-width:800px;margin:32px auto 0;padding:0 24px}
+.intro p{color:var(--muted);font-size:.97rem;line-height:1.7}
+
+.tier-nav{
+  max-width:800px;margin:28px auto 0;padding:0 24px;
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.tnav-btn{
+  font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:700;
+  padding:7px 16px;border-radius:20px;border:2px solid;cursor:pointer;
+  transition:all .15s;background:white;
+}
+.tnav-btn:hover{opacity:.75}
+
+.tier-banner{max-width:800px;margin:44px auto 0;padding:0 24px}
+.tier-bar{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;border-radius:10px;
+  border-left:5px solid var(--tc);background:var(--tb);
+  margin-bottom:6px;box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.tier-icon{font-size:1.4rem}
+.tier-name{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--tc)}
+.tier-desc{font-size:.87rem;color:var(--muted);margin-top:3px}
+
+.section{max-width:800px;margin:28px auto 0;padding:0 24px}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.section-num{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;font-weight:700}
+.section-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.section-line{flex:1;height:1px;background:var(--border)}
+
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:22px 24px;margin-bottom:12px;
+  transition:border-color .2s,background .2s;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.card.answered-correct{border-color:var(--correct);background:var(--correct-bg)}
+.card.answered-wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+
+.q-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:7px;letter-spacing:.05em;font-weight:700}
+.q-text{font-size:1rem;line-height:1.65;margin-bottom:14px;color:var(--text);font-weight:500}
+.q-marks{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-left:5px;font-weight:400}
+
+.answer-input{
+  width:100%;background:#f8f9fd;
+  border:1.5px solid var(--border);border-radius:7px;
+  padding:10px 14px;color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-size:.97rem;
+  outline:none;transition:border-color .2s;resize:vertical;
+}
+.answer-input:focus{border-color:#2563eb}
+
+.options{display:grid;gap:8px}
+.option-btn{
+  background:#f8f9fd;border:1.5px solid var(--border);
+  border-radius:7px;padding:11px 14px;
+  color:var(--text);font-family:'Space Grotesk',sans-serif;
+  font-size:.95rem;font-weight:500;text-align:left;cursor:pointer;
+  transition:all .15s;display:flex;align-items:center;gap:10px;
+}
+.option-btn:hover:not(:disabled){border-color:#2563eb;background:rgba(37,99,235,.06)}
+.option-btn.correct{border-color:var(--correct);background:var(--correct-bg);color:var(--correct);font-weight:700}
+.option-btn.wrong{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong);font-weight:700}
+.option-btn:disabled{cursor:default}
+.opt-letter{font-family:'Space Mono',monospace;font-size:10px;color:#2563eb;min-width:14px;font-weight:700}
+
+.fill-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.97rem;line-height:2.4;font-weight:500}
+.blank{
+  display:inline-block;background:#f8f9fd;
+  border:1.5px solid var(--border);border-radius:5px;
+  padding:4px 10px;min-width:88px;text-align:center;
+  color:var(--text);font-family:'Space Grotesk',sans-serif;
+  font-size:.93rem;outline:none;transition:border-color .2s;font-weight:600;
+}
+.blank:focus{border-color:#2563eb}
+.blank.correct{border-color:var(--correct);color:var(--correct);background:var(--correct-bg)}
+.blank.wrong{border-color:var(--wrong);color:var(--wrong);background:var(--wrong-bg)}
+
+.check-btn{
+  margin-top:12px;
+  background:rgba(37,99,235,.10);border:1.5px solid rgba(37,99,235,.35);
+  border-radius:7px;color:#1d4ed8;
+  font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700;
+  padding:8px 20px;cursor:pointer;transition:all .15s;letter-spacing:.03em;
+}
+.check-btn:hover{background:rgba(37,99,235,.18)}
+.check-btn:disabled{opacity:.35;cursor:default}
+
+.feedback{
+  display:none;margin-top:12px;font-size:.9rem;line-height:1.65;font-weight:500;
+  padding:11px 15px;border-radius:7px;
+  border-left:4px solid var(--correct);
+  background:var(--correct-bg);color:var(--correct);
+}
+.feedback.show{display:block}
+.feedback.wrong{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong)}
+
+.formula-strip{
+  background:#eef1fa;border:1.5px solid var(--border);
+  border-radius:9px;padding:14px 18px;margin-bottom:16px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.formula{
+  font-family:'Space Mono',monospace;font-size:.82rem;
+  color:#1d4ed8;background:rgba(37,99,235,.10);
+  padding:5px 11px;border-radius:4px;font-weight:700;
+}
+.formula-label{font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* Tier progress */
+.tier-progress{max-width:800px;margin:48px auto 0;padding:0 24px}
+.tp-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.tp-cell{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:9px;padding:14px 16px;text-align:center;
+  box-shadow:0 1px 4px rgba(0,0,0,0.05);
+}
+.tp-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.tp-score{font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700}
+.tp-bar-wrap{height:7px;background:var(--border);border-radius:3px;margin-top:8px;overflow:hidden}
+.tp-bar{height:100%;border-radius:3px;transition:width .5s ease}
+
+.finish-section{max-width:800px;margin:52px auto 0;padding:0 24px;text-align:center}
+.finish-btn{
+  background:#2563eb;color:#fff;border:none;border-radius:8px;
+  padding:13px 40px;font-family:'Space Grotesk',sans-serif;
+  font-size:1.05rem;font-weight:700;cursor:pointer;transition:opacity .15s;
+  box-shadow:0 2px 8px rgba(37,99,235,.25);
+}
+.finish-btn:hover{opacity:.88}
+
+#results-panel{display:none;max-width:800px;margin:40px auto 0;padding:0 24px}
+.results-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:12px;padding:36px 28px;text-align:center;
+  box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+.results-score{font-family:'Space Mono',monospace;font-size:3.2rem;font-weight:700;color:#2563eb;line-height:1;margin-bottom:6px}
+.results-label{color:var(--muted);font-size:.92rem;margin-bottom:22px;font-weight:600}
+.rag-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:0 auto 20px;max-width:420px}
+.rag-green{background:var(--correct)}
+.rag-red{background:var(--wrong)}
+.results-msg{color:var(--text);font-size:.97rem;line-height:1.7;font-weight:500}
+.reset-btn{
+  margin-top:22px;background:white;border:1.5px solid var(--border);border-radius:7px;
+  color:var(--muted);font-family:'Space Grotesk',sans-serif;
+  font-size:.87rem;font-weight:600;padding:9px 22px;cursor:pointer;transition:all .15s;
+}
+.reset-btn:hover{border-color:#2563eb;color:#2563eb}
+
+/* Force diagram boxes */
+.force-diagram{
+  background:#f0f3fc;border:1.5px solid var(--border);
+  border-radius:8px;padding:16px;margin-bottom:14px;
+  display:flex;justify-content:center;
+}
+
+@media(max-width:600px){
+  header{padding:14px}
+  .section,.intro,.finish-section,.tier-progress,.tier-banner,.tier-nav{padding:0 12px}
+  .card{padding:14px}
+  .tp-grid{grid-template-columns:1fr 1fr}
+  .results-score{font-size:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="hdr-badge">CCEA DA Science</span>
+  <h1>Forces — Retrieval Practice</h1>
+  <div class="score-pill" id="live-score">0 / 42 answered</div>
+</header>
+
+<div class="intro">
+  <p>Questions are grouped by grade tier. Work through them in order or jump to a section using the links below. Press <strong>Check</strong> after each question to get instant feedback and see the full working. Your score updates in real time.</p>
+  <p style="margin-top:10px;padding:10px 14px;background:#eef1fa;border-left:4px solid #2563eb;border-radius:6px;font-size:.92rem;color:#1a1f3a;">
+    <strong>📝 Writing tip:</strong> You don't need to use superscript when typing equations. Plain text is fine — for example, write <strong>F = ma</strong>, <strong>N/m2</strong> for N/m², and <strong>W = Fd</strong>. The checker marks your numerical answer, not your formatting.
+  </p>
+</div>
+
+<div class="tier-nav">
+  <button class="tnav-btn" style="color:var(--t1);border-color:var(--t1)" onclick="document.getElementById('tier1').scrollIntoView({behavior:'smooth'})">Foundation</button>
+  <button class="tnav-btn" style="color:var(--t2);border-color:var(--t2)" onclick="document.getElementById('tier2').scrollIntoView({behavior:'smooth'})">Higher C / C*</button>
+  <button class="tnav-btn" style="color:var(--t3);border-color:var(--t3)" onclick="document.getElementById('tier3').scrollIntoView({behavior:'smooth'})">Higher B / A</button>
+  <button class="tnav-btn" style="color:var(--t4);border-color:var(--t4)" onclick="document.getElementById('tier4').scrollIntoView({behavior:'smooth'})">A* Challenge</button>
+</div>
+
+<!-- ══════════════════════════════════
+     TIER 1 — FOUNDATION
+══════════════════════════════════ -->
+<div id="tier1" class="tier-banner">
+  <div class="tier-bar" style="--tc:var(--t1);--tb:var(--t1-bg)">
+    <span class="tier-icon">🔵</span>
+    <div class="tier-info">
+      <div class="tier-name">Foundation Tier</div>
+      <div class="tier-desc">Key definitions, types of forces, units and basic recall</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t1)">F·01</span>
+    <span class="section-title">Definitions &amp; Types of Force</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- F1 -->
+  <div class="card" id="card-f1">
+    <div class="q-num">F1</div>
+    <div class="q-text">What is a <strong>force</strong>? <span class="q-marks">[1]</span></div>
+    <textarea class="answer-input" id="f1-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('f1',['push or pull','push and pull','a push','a pull','interaction between objects','changes motion','changes shape'])">Check</button>
+    <div class="feedback" id="f1-fb"></div>
+  </div>
+
+  <!-- F2 -->
+  <div class="card" id="card-f2">
+    <div class="q-num">F2</div>
+    <div class="q-text">State the unit of force and its symbol. <span class="q-marks">[1]</span></div>
+    <textarea class="answer-input" id="f2-input" rows="1" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('f2',['newton','newtons','n'])">Check</button>
+    <div class="feedback" id="f2-fb"></div>
+  </div>
+
+  <!-- F3 MCQ -->
+  <div class="card" id="card-f3">
+    <div class="q-num">F3</div>
+    <div class="q-text">Which of the following is a <strong>contact</strong> force? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-f3">
+      <button class="option-btn" onclick="checkMCQ('f3',0,2)"><span class="opt-letter">A</span> Gravity</button>
+      <button class="option-btn" onclick="checkMCQ('f3',1,2)"><span class="opt-letter">B</span> Magnetism</button>
+      <button class="option-btn" onclick="checkMCQ('f3',2,2)"><span class="opt-letter">C</span> Friction</button>
+      <button class="option-btn" onclick="checkMCQ('f3',3,2)"><span class="opt-letter">D</span> Electrostatic force</button>
+    </div>
+    <div class="feedback" id="f3-fb"></div>
+  </div>
+
+  <!-- F4 MCQ -->
+  <div class="card" id="card-f4">
+    <div class="q-num">F4</div>
+    <div class="q-text">Which of the following is a <strong>non-contact</strong> force? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-f4">
+      <button class="option-btn" onclick="checkMCQ('f4',0,0)"><span class="opt-letter">A</span> Gravity (weight)</button>
+      <button class="option-btn" onclick="checkMCQ('f4',1,0)"><span class="opt-letter">B</span> Friction</button>
+      <button class="option-btn" onclick="checkMCQ('f4',2,0)"><span class="opt-letter">C</span> Normal reaction</button>
+      <button class="option-btn" onclick="checkMCQ('f4',3,0)"><span class="opt-letter">D</span> Air resistance</button>
+    </div>
+    <div class="feedback" id="f4-fb"></div>
+  </div>
+
+  <!-- F5 -->
+  <div class="card" id="card-f5">
+    <div class="q-num">F5</div>
+    <div class="q-text">State <strong>two</strong> effects that a force can have on an object. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f5-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('f5',['change shape','change speed','change direction','start moving','stop moving','deform','accelerate','change velocity'])">Check</button>
+    <div class="feedback" id="f5-fb"></div>
+  </div>
+
+  <!-- F6 fill -->
+  <div class="card" id="card-f6">
+    <div class="q-num">F6</div>
+    <div class="q-text">Complete the sentences: <span class="q-marks">[3]</span></div>
+    <div class="fill-row" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <span>Weight is a force caused by <input class="blank" id="blank-f6a" placeholder="?" style="min-width:110px">.</span>
+      <span>Weight acts <input class="blank" id="blank-f6b" placeholder="?" style="min-width:110px"> (direction).</span>
+      <span>The unit of weight is the <input class="blank" id="blank-f6c" placeholder="?" style="min-width:110px">.</span>
+    </div>
+    <button class="check-btn" onclick="checkFill('f6',['gravity','downward','newton'])">Check</button>
+    <div class="feedback" id="f6-fb"></div>
+  </div>
+
+  <!-- F7 MCQ -->
+  <div class="card" id="card-f7">
+    <div class="q-num">F7</div>
+    <div class="q-text">A book rests on a table. What is the name of the upward force the table exerts on the book? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-f7">
+      <button class="option-btn" onclick="checkMCQ('f7',0,1)"><span class="opt-letter">A</span> Tension</button>
+      <button class="option-btn" onclick="checkMCQ('f7',1,1)"><span class="opt-letter">B</span> Normal reaction force</button>
+      <button class="option-btn" onclick="checkMCQ('f7',2,1)"><span class="opt-letter">C</span> Friction</button>
+      <button class="option-btn" onclick="checkMCQ('f7',3,1)"><span class="opt-letter">D</span> Upthrust</button>
+    </div>
+    <div class="feedback" id="f7-fb"></div>
+  </div>
+
+  <!-- F8 -->
+  <div class="card" id="card-f8">
+    <div class="q-num">F8</div>
+    <div class="q-text">Explain the difference between <strong>mass</strong> and <strong>weight</strong>. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f8-input" rows="3" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('f8',['mass is amount of matter','weight is a force','mass measured in kg','weight measured in newtons','weight depends on gravity','mass does not change','weight changes with gravity'])">Check</button>
+    <div class="feedback" id="f8-fb"></div>
+  </div>
+
+  <!-- F9 MCQ balanced -->
+  <div class="card" id="card-f9">
+    <div class="q-num">F9</div>
+    <div class="q-text">When the forces on an object are <strong>balanced</strong>, the object will: <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-f9">
+      <button class="option-btn" onclick="checkMCQ('f9',0,2)"><span class="opt-letter">A</span> Always be stationary</button>
+      <button class="option-btn" onclick="checkMCQ('f9',1,2)"><span class="opt-letter">B</span> Accelerate</button>
+      <button class="option-btn" onclick="checkMCQ('f9',2,2)"><span class="opt-letter">C</span> Stay stationary or continue moving at constant velocity</button>
+      <button class="option-btn" onclick="checkMCQ('f9',3,2)"><span class="opt-letter">D</span> Decelerate</button>
+    </div>
+    <div class="feedback" id="f9-fb"></div>
+  </div>
+
+  <!-- F10 -->
+  <div class="card" id="card-f10">
+    <div class="q-num">F10</div>
+    <div class="q-text">What is <strong>friction</strong>? State one situation where friction is useful and one where it is a problem. <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="f10-input" rows="3" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('f10',['opposes motion','resist','slows','between surfaces','braking','grip','walking','car engine','wasted energy','wear'])">Check</button>
+    <div class="feedback" id="f10-fb"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t1)">F·02</span>
+    <span class="section-title">Basic Calculations — F = ma &amp; W = mg</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formula-strip">
+    <span class="formula-label">Formulae:</span>
+    <span class="formula">F = ma</span>
+    <span class="formula">W = mg</span>
+    <span class="formula">g = 10 N/kg</span>
+  </div>
+
+  <!-- F11 -->
+  <div class="card" id="card-f11">
+    <div class="q-num">F11</div>
+    <div class="q-text">Calculate the weight of a person with a mass of 65 kg. (g = 10 N/kg) <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f11-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('f11',650,2)">Check</button>
+    <div class="feedback" id="f11-fb"></div>
+  </div>
+
+  <!-- F12 -->
+  <div class="card" id="card-f12">
+    <div class="q-num">F12</div>
+    <div class="q-text">A resultant force of 30 N acts on a 6 kg trolley. Calculate the acceleration. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f12-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('f12',5,0.2)">Check</button>
+    <div class="feedback" id="f12-fb"></div>
+  </div>
+
+  <!-- F13 -->
+  <div class="card" id="card-f13">
+    <div class="q-num">F13</div>
+    <div class="q-text">A car of mass 1200 kg accelerates at 2.5 m/s². Calculate the resultant force acting on it. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f13-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('f13',3000,10)">Check</button>
+    <div class="feedback" id="f13-fb"></div>
+  </div>
+
+  <!-- F14 -->
+  <div class="card" id="card-f14">
+    <div class="q-num">F14</div>
+    <div class="q-text">A force of 24 N produces an acceleration of 4 m/s². Calculate the mass of the object. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="f14-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('f14',6,0.2)">Check</button>
+    <div class="feedback" id="f14-fb"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TIER 2 — HIGHER C / C*
+══════════════════════════════════ -->
+<div id="tier2" class="tier-banner">
+  <div class="tier-bar" style="--tc:var(--t2);--tb:var(--t2-bg)">
+    <span class="tier-icon">🟡</span>
+    <div class="tier-info">
+      <div class="tier-name">Higher Tier — C / C* Grade</div>
+      <div class="tier-desc">Resultant forces, force diagrams, Newton's laws, Hooke's Law, pressure</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t2)">H·01</span>
+    <span class="section-title">Resultant Force &amp; Newton's Laws</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- H1 fill -->
+  <div class="card" id="card-h1">
+    <div class="q-num">H1</div>
+    <div class="q-text">Complete Newton's three laws: <span class="q-marks">[3]</span></div>
+    <div class="fill-row" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <span>1st law: An object remains at rest or moves at constant velocity unless acted upon by a <input class="blank" id="blank-h1a" placeholder="?" style="min-width:160px">.</span>
+      <span>2nd law: The resultant force equals <input class="blank" id="blank-h1b" placeholder="?" style="min-width:160px">.</span>
+      <span>3rd law: For every action there is an equal and <input class="blank" id="blank-h1c" placeholder="?" style="min-width:160px"> reaction.</span>
+    </div>
+    <button class="check-btn" onclick="checkFill('h1',['resultant force','mass times acceleration','opposite'])">Check</button>
+    <div class="feedback" id="h1-fb"></div>
+  </div>
+
+  <!-- H2 -->
+  <div class="card" id="card-h2">
+    <div class="q-num">H2</div>
+    <div class="q-text">Two forces act on an object: 40 N to the right and 15 N to the left. Calculate the <strong>resultant force</strong> and state its direction. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="h2-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('h2',25,1)">Check</button>
+    <div class="feedback" id="h2-fb"></div>
+  </div>
+
+  <!-- H3 MCQ -->
+  <div class="card" id="card-h3">
+    <div class="q-num">H3</div>
+    <div class="q-text">A skydiver falls at terminal velocity. Which statement is correct? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-h3">
+      <button class="option-btn" onclick="checkMCQ('h3',0,3)"><span class="opt-letter">A</span> Weight is greater than air resistance</button>
+      <button class="option-btn" onclick="checkMCQ('h3',1,3)"><span class="opt-letter">B</span> Air resistance is greater than weight</button>
+      <button class="option-btn" onclick="checkMCQ('h3',2,3)"><span class="opt-letter">C</span> There are no forces acting</button>
+      <button class="option-btn" onclick="checkMCQ('h3',3,3)"><span class="opt-letter">D</span> Weight equals air resistance</button>
+    </div>
+    <div class="feedback" id="h3-fb"></div>
+  </div>
+
+  <!-- H4 force diagram SVG -->
+  <div class="card" id="card-h4">
+    <div class="q-num">H4</div>
+    <div class="q-text">The diagram shows forces acting on a car. Calculate the resultant force and the acceleration of the car (mass = 900 kg). <span class="q-marks">[3]</span></div>
+    <div class="force-diagram">
+      <svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#1a1f3a"/>
+          </marker>
+          <marker id="arr-r" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+            <path d="M8,0 L8,6 L0,3 z" fill="#1a1f3a"/>
+          </marker>
+        </defs>
+        <!-- car body -->
+        <rect x="120" y="60" width="100" height="50" rx="8" fill="#dde1ef" stroke="#9aa0bb" stroke-width="1.5"/>
+        <text x="170" y="90" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" fill="#1a1f3a" font-weight="600">900 kg</text>
+        <!-- engine thrust right -->
+        <line x1="220" y1="85" x2="290" y2="85" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr)"/>
+        <text x="295" y="89" font-family="Space Grotesk,sans-serif" font-size="12" fill="#2563eb" font-weight="700">5400 N</text>
+        <!-- friction left -->
+        <line x1="120" y1="85" x2="50" y2="85" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arr-r)"/>
+        <text x="4" y="89" font-family="Space Grotesk,sans-serif" font-size="12" fill="#b91c1c" font-weight="700">1800 N</text>
+        <!-- weight down -->
+        <line x1="170" y1="110" x2="170" y2="148" stroke="#1a1f3a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="178" y="148" font-family="Space Mono,monospace" font-size="10" fill="#5a6080">W</text>
+        <!-- normal up -->
+        <line x1="170" y1="60" x2="170" y2="22" stroke="#1a1f3a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="178" y="22" font-family="Space Mono,monospace" font-size="10" fill="#5a6080">N</text>
+      </svg>
+    </div>
+    <textarea class="answer-input" id="h4-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('h4',[3600,4],[20,0.2])">Check</button>
+    <div class="feedback" id="h4-fb"></div>
+  </div>
+
+  <!-- H5 -->
+  <div class="card" id="card-h5">
+    <div class="q-num">H5</div>
+    <div class="q-text">A rocket of mass 500 kg has a thrust of 8000 N upward and a weight of 5000 N. Calculate the resultant force and the acceleration. <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="h5-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('h5',[3000,6],[10,0.2])">Check</button>
+    <div class="feedback" id="h5-fb"></div>
+  </div>
+
+  <!-- H6 Newton's 3rd -->
+  <div class="card" id="card-h6">
+    <div class="q-num">H6</div>
+    <div class="q-text">A horse pulls a cart with a force of 600 N. Using Newton's 3rd law, state the magnitude and direction of the force the cart exerts on the horse. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="h6-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('h6',['600','equal','opposite','backward','on the horse'])">Check</button>
+    <div class="feedback" id="h6-fb"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t2)">H·02</span>
+    <span class="section-title">Hooke's Law &amp; Pressure</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formula-strip">
+    <span class="formula-label">Formulae:</span>
+    <span class="formula">F = ke</span>
+    <span class="formula">P = F ÷ A</span>
+    <span class="formula">P = hρg</span>
+  </div>
+
+  <!-- H7 MCQ Hooke -->
+  <div class="card" id="card-h7">
+    <div class="q-num">H7</div>
+    <div class="q-text">Hooke's Law states that the extension of a spring is: <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-h7">
+      <button class="option-btn" onclick="checkMCQ('h7',0,2)"><span class="opt-letter">A</span> Inversely proportional to the force applied</button>
+      <button class="option-btn" onclick="checkMCQ('h7',1,2)"><span class="opt-letter">B</span> Equal to the force applied</button>
+      <button class="option-btn" onclick="checkMCQ('h7',2,2)"><span class="opt-letter">C</span> Directly proportional to the force applied (within the elastic limit)</button>
+      <button class="option-btn" onclick="checkMCQ('h7',3,2)"><span class="opt-letter">D</span> Independent of the force applied</button>
+    </div>
+    <div class="feedback" id="h7-fb"></div>
+  </div>
+
+  <!-- H8 Hooke's calc -->
+  <div class="card" id="card-h8">
+    <div class="q-num">H8</div>
+    <div class="q-text">A spring has a spring constant of 40 N/m. Calculate the extension when a force of 12 N is applied. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="h8-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('h8',0.3,0.02)">Check</button>
+    <div class="feedback" id="h8-fb"></div>
+  </div>
+
+  <!-- H9 pressure -->
+  <div class="card" id="card-h9">
+    <div class="q-num">H9</div>
+    <div class="q-text">A force of 200 N acts on an area of 0.05 m². Calculate the pressure. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="h9-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('h9',4000,20)">Check</button>
+    <div class="feedback" id="h9-fb"></div>
+  </div>
+
+  <!-- H10 MCQ pressure unit -->
+  <div class="card" id="card-h10">
+    <div class="q-num">H10</div>
+    <div class="q-text">What is the SI unit of pressure? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-h10">
+      <button class="option-btn" onclick="checkMCQ('h10',0,3)"><span class="opt-letter">A</span> N/m</button>
+      <button class="option-btn" onclick="checkMCQ('h10',1,3)"><span class="opt-letter">B</span> J/m²</button>
+      <button class="option-btn" onclick="checkMCQ('h10',2,3)"><span class="opt-letter">C</span> N·m</button>
+      <button class="option-btn" onclick="checkMCQ('h10',3,3)"><span class="opt-letter">D</span> Pascal (Pa = N/m²)</button>
+    </div>
+    <div class="feedback" id="h10-fb"></div>
+  </div>
+
+  <!-- H11 fluid pressure -->
+  <div class="card" id="card-h11">
+    <div class="q-num">H11</div>
+    <div class="q-text">Calculate the pressure at a depth of 4 m in water. (density of water = 1000 kg/m³, g = 10 N/kg) <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="h11-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('h11',40000,200)">Check</button>
+    <div class="feedback" id="h11-fb"></div>
+  </div>
+
+  <!-- H12 fill Hooke -->
+  <div class="card" id="card-h12">
+    <div class="q-num">H12</div>
+    <div class="q-text">Complete the statements about Hooke's Law: <span class="q-marks">[3]</span></div>
+    <div class="fill-row" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <span>The equation for Hooke's Law is F = <input class="blank" id="blank-h12a" placeholder="?" style="min-width:80px">.</span>
+      <span>The spring constant k is measured in <input class="blank" id="blank-h12b" placeholder="?" style="min-width:80px">.</span>
+      <span>Beyond the elastic limit, the spring will not <input class="blank" id="blank-h12c" placeholder="?" style="min-width:120px">.</span>
+    </div>
+    <button class="check-btn" onclick="checkFill('h12',['ke','n/m','return to original'])">Check</button>
+    <div class="feedback" id="h12-fb"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TIER 3 — HIGHER B / A
+══════════════════════════════════ -->
+<div id="tier3" class="tier-banner">
+  <div class="tier-bar" style="--tc:var(--t3);--tb:var(--t3-bg)">
+    <span class="tier-icon">🟣</span>
+    <div class="tier-info">
+      <div class="tier-name">Higher Tier — B / A Grade</div>
+      <div class="tier-desc">Moments, work done, power, energy and multi-step force problems</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t3)">A·01</span>
+    <span class="section-title">Moments</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formula-strip">
+    <span class="formula-label">Formulae:</span>
+    <span class="formula">Moment = F × d</span>
+    <span class="formula">Total clockwise moments = Total anticlockwise moments</span>
+  </div>
+
+  <!-- A1 define -->
+  <div class="card" id="card-a1">
+    <div class="q-num">A1</div>
+    <div class="q-text">Define the <strong>moment of a force</strong> and state its unit. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a1-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('a1',['force times distance','turning effect','newton metre','n m','nm','perpendicular distance'])">Check</button>
+    <div class="feedback" id="a1-fb"></div>
+  </div>
+
+  <!-- A2 calc moment -->
+  <div class="card" id="card-a2">
+    <div class="q-num">A2</div>
+    <div class="q-text">A spanner applies a force of 25 N at a perpendicular distance of 0.3 m from the pivot. Calculate the moment. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a2-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a2',7.5,0.2)">Check</button>
+    <div class="feedback" id="a2-fb"></div>
+  </div>
+
+  <!-- A3 balance beam -->
+  <div class="card" id="card-a3">
+    <div class="q-num">A3</div>
+    <div class="q-text">A uniform beam is balanced on a pivot. A 60 N force acts 2 m to the left of the pivot. Calculate the force needed at 1.5 m to the right of the pivot to balance the beam. <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="a3-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a3',80,2)">Check</button>
+    <div class="feedback" id="a3-fb"></div>
+  </div>
+
+  <!-- A4 MCQ -->
+  <div class="card" id="card-a4">
+    <div class="q-num">A4</div>
+    <div class="q-text">The principle of moments states that for a body in equilibrium: <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-a4">
+      <button class="option-btn" onclick="checkMCQ('a4',0,2)"><span class="opt-letter">A</span> All forces must be equal</button>
+      <button class="option-btn" onclick="checkMCQ('a4',1,2)"><span class="opt-letter">B</span> The total upward force equals the total downward force only</button>
+      <button class="option-btn" onclick="checkMCQ('a4',2,2)"><span class="opt-letter">C</span> The sum of clockwise moments equals the sum of anticlockwise moments</button>
+      <button class="option-btn" onclick="checkMCQ('a4',3,2)"><span class="opt-letter">D</span> There must be no forces acting</button>
+    </div>
+    <div class="feedback" id="a4-fb"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t3)">A·02</span>
+    <span class="section-title">Work Done, Power &amp; Energy</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formula-strip">
+    <span class="formula-label">Formulae:</span>
+    <span class="formula">W = Fd</span>
+    <span class="formula">P = W ÷ t</span>
+    <span class="formula">Ek = ½mv2</span>
+    <span class="formula">Ep = mgh</span>
+    <span class="formula">efficiency = useful output ÷ total input</span>
+  </div>
+
+  <!-- A5 work done -->
+  <div class="card" id="card-a5">
+    <div class="q-num">A5</div>
+    <div class="q-text">A force of 50 N moves an object 8 m in the direction of the force. Calculate the work done. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a5-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a5',400,5)">Check</button>
+    <div class="feedback" id="a5-fb"></div>
+  </div>
+
+  <!-- A6 power -->
+  <div class="card" id="card-a6">
+    <div class="q-num">A6</div>
+    <div class="q-text">A motor does 9000 J of work in 30 s. Calculate its power output. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a6-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a6',300,5)">Check</button>
+    <div class="feedback" id="a6-fb"></div>
+  </div>
+
+  <!-- A7 KE -->
+  <div class="card" id="card-a7">
+    <div class="q-num">A7</div>
+    <div class="q-text">Calculate the kinetic energy of a 1200 kg car travelling at 20 m/s. <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a7-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a7',240000,500)">Check</button>
+    <div class="feedback" id="a7-fb"></div>
+  </div>
+
+  <!-- A8 GPE -->
+  <div class="card" id="card-a8">
+    <div class="q-num">A8</div>
+    <div class="q-text">A 4 kg ball is lifted to a height of 6 m. Calculate the gravitational potential energy gained. (g = 10 N/kg) <span class="q-marks">[2]</span></div>
+    <textarea class="answer-input" id="a8-input" rows="2" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a8',240,5)">Check</button>
+    <div class="feedback" id="a8-fb"></div>
+  </div>
+
+  <!-- A9 energy conservation -->
+  <div class="card" id="card-a9">
+    <div class="q-num">A9</div>
+    <div class="q-text">A 0.5 kg ball is dropped from rest at a height of 10 m. Assuming no air resistance, calculate its speed just before it hits the ground. (g = 10 N/kg) <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="a9-input" rows="3" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalc('a9',14.1,0.2)">Check</button>
+    <div class="feedback" id="a9-fb"></div>
+  </div>
+
+  <!-- A10 MCQ efficiency -->
+  <div class="card" id="card-a10">
+    <div class="q-num">A10</div>
+    <div class="q-text">A machine has a total input energy of 500 J and a useful output of 350 J. What is its efficiency? <span class="q-marks">[2]</span></div>
+    <div class="options" id="opts-a10">
+      <button class="option-btn" onclick="checkMCQ('a10',0,1)"><span class="opt-letter">A</span> 0.7 (70%)</button>
+      <button class="option-btn" onclick="checkMCQ('a10',1,1)"><span class="opt-letter">B</span> 0.143 (14.3%)</button>
+      <button class="option-btn" onclick="checkMCQ('a10',2,1)"><span class="opt-letter">C</span> 150 J</button>
+      <button class="option-btn" onclick="checkMCQ('a10',3,1)"><span class="opt-letter">D</span> 1.43</button>
+    </div>
+    <div class="feedback" id="a10-fb"></div>
+  </div>
+
+  <!-- A11 fill blanks energy -->
+  <div class="card" id="card-a11">
+    <div class="q-num">A11</div>
+    <div class="q-text">Complete the statements: <span class="q-marks">[3]</span></div>
+    <div class="fill-row" style="flex-direction:column;align-items:flex-start;gap:10px">
+      <span>Work done is measured in <input class="blank" id="blank-a11a" placeholder="?" style="min-width:100px">.</span>
+      <span>Power is measured in <input class="blank" id="blank-a11b" placeholder="?" style="min-width:100px">.</span>
+      <span>Kinetic energy depends on mass and <input class="blank" id="blank-a11c" placeholder="?" style="min-width:100px">.</span>
+    </div>
+    <button class="check-btn" onclick="checkFill('a11',['joules','watts','speed'])">Check</button>
+    <div class="feedback" id="a11-fb"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TIER 4 — A* CHALLENGE
+══════════════════════════════════ -->
+<div id="tier4" class="tier-banner">
+  <div class="tier-bar" style="--tc:var(--t4);--tb:var(--t4-bg)">
+    <span class="tier-icon">🔴</span>
+    <div class="tier-info">
+      <div class="tier-name">A* Challenge</div>
+      <div class="tier-desc">Multi-step problems, derivations, evaluation and unfamiliar contexts</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t4)">★·01</span>
+    <span class="section-title">Extended Problems</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="formula-strip">
+    <span class="formula-label">All formulae:</span>
+    <span class="formula">F = ma</span>
+    <span class="formula">W = Fd</span>
+    <span class="formula">P = W ÷ t</span>
+    <span class="formula">Ek = ½mv2</span>
+    <span class="formula">F = ke</span>
+    <span class="formula">Moment = F × d</span>
+    <span class="formula">P = hρg</span>
+  </div>
+
+  <!-- S1 multi-step car -->
+  <div class="card" id="card-s1">
+    <div class="q-num">★1</div>
+    <div class="q-text">A 900 kg car accelerates from rest to 24 m/s over 12 s. The driving force is constant at 2800 N.<br><br>Calculate: (i) the acceleration, (ii) the resultant force required, (iii) the friction force opposing the motion. <span class="q-marks">[6]</span></div>
+    <textarea class="answer-input" id="s1-input" rows="5" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('s1',[2,1800,1000],[0.1,20,20])">Check</button>
+    <div class="feedback" id="s1-fb"></div>
+  </div>
+
+  <!-- S2 momentum-style stopping -->
+  <div class="card" id="card-s2">
+    <div class="q-num">★2</div>
+    <div class="q-text">A 1500 kg car travelling at 30 m/s brakes to rest over 75 m.<br><br>Calculate: (i) the deceleration using v2 = u2 + 2as, (ii) the braking force, (iii) the work done by the braking force. <span class="q-marks">[6]</span></div>
+    <textarea class="answer-input" id="s2-input" rows="5" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('s2',[6,9000,675000],[0.2,50,5000])">Check</button>
+    <div class="feedback" id="s2-fb"></div>
+  </div>
+
+  <!-- S3 moments complex -->
+  <div class="card" id="card-s3">
+    <div class="q-num">★3</div>
+    <div class="q-text">A non-uniform beam is 6 m long and is balanced on a pivot 2 m from the left end. A weight of 120 N acts at the left end. A weight of 80 N acts at the right end (6 m from the left).<br><br>(i) Calculate the total clockwise and anticlockwise moments about the pivot.<br>(ii) Is the beam balanced? If not, what additional force and where would be needed to balance it? <span class="q-marks">[5]</span></div>
+    <textarea class="answer-input" id="s3-input" rows="5" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('s3',[240,320],[5,5])">Check</button>
+    <div class="feedback" id="s3-fb"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--t4)">★·02</span>
+    <span class="section-title">Analysis &amp; Evaluation</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- S4 evaluate claim -->
+  <div class="card" id="card-s4">
+    <div class="q-num">★4</div>
+    <div class="q-text">A student claims: <em>"If you double the mass of a car but keep the engine force the same, the acceleration halves."</em><br><br>Use F = ma to evaluate this claim and show any algebra. <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="s4-input" rows="4" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('s4',['correct','halves','a = f/m','a = f / 2m','inversely proportional','half the acceleration'])">Check</button>
+    <div class="feedback" id="s4-fb"></div>
+  </div>
+
+  <!-- S5 pressure explain -->
+  <div class="card" id="card-s5">
+    <div class="q-num">★5</div>
+    <div class="q-text">A nurse uses a thin needle rather than a blunt one to give an injection. Explain, using the concept of pressure, why a thin needle is more effective. <span class="q-marks">[3]</span></div>
+    <textarea class="answer-input" id="s5-input" rows="3" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('s5',['smaller area','greater pressure','same force','penetrate','p = f/a'])">Check</button>
+    <div class="feedback" id="s5-fb"></div>
+  </div>
+
+  <!-- S6 Hooke's Law graph MCQ -->
+  <div class="card" id="card-s6">
+    <div class="q-num">★6</div>
+    <div class="q-text">A force–extension graph for a spring is a straight line through the origin up to point X, after which it curves. What does point X represent? <span class="q-marks">[1]</span></div>
+    <div class="options" id="opts-s6">
+      <button class="option-btn" onclick="checkMCQ('s6',0,2)"><span class="opt-letter">A</span> The breaking point of the spring</button>
+      <button class="option-btn" onclick="checkMCQ('s6',1,2)"><span class="opt-letter">B</span> The point where extension becomes zero</button>
+      <button class="option-btn" onclick="checkMCQ('s6',2,2)"><span class="opt-letter">C</span> The elastic limit (limit of proportionality)</button>
+      <button class="option-btn" onclick="checkMCQ('s6',3,2)"><span class="opt-letter">D</span> The point of maximum spring constant</button>
+    </div>
+    <div class="feedback" id="s6-fb"></div>
+  </div>
+
+  <!-- S7 energy chain -->
+  <div class="card" id="card-s7">
+    <div class="q-num">★7</div>
+    <div class="q-text">A 70 kg cyclist rides up a hill of vertical height 50 m in 200 s. The total input power from the cyclist's legs is 600 W.<br><br>Calculate: (i) the gravitational PE gained, (ii) the total work done by the cyclist, (iii) the efficiency of the cyclist as a machine. <span class="q-marks">[6]</span></div>
+    <textarea class="answer-input" id="s7-input" rows="5" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkCalcMulti('s7',[35000,120000,0.292],[500,1000,0.02])">Check</button>
+    <div class="feedback" id="s7-fb"></div>
+  </div>
+
+  <!-- S8 design experiment -->
+  <div class="card" id="card-s8">
+    <div class="q-num">★8</div>
+    <div class="q-text">Describe how you could verify Hooke's Law experimentally in a school lab. Include: equipment needed, what you measure, how you would display results, and how you would identify the elastic limit. <span class="q-marks">[4]</span></div>
+    <textarea class="answer-input" id="s8-input" rows="5" placeholder=""></textarea>
+    <button class="check-btn" onclick="checkShort('s8',['spring','ruler','masses','extension','force','graph','straight line','elastic limit','proportional'])">Check</button>
+    <div class="feedback" id="s8-fb"></div>
+  </div>
+</div>
+
+<!-- ══ TIER PROGRESS ══ -->
+<div class="tier-progress">
+  <div style="font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px">Progress by tier</div>
+  <div class="tp-grid">
+    <div class="tp-cell">
+      <div class="tp-label" style="color:var(--t1)">Foundation</div>
+      <div class="tp-score" id="tp1-score" style="color:var(--t1)">—</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" id="tp1-bar" style="background:var(--t1);width:0%"></div></div>
+    </div>
+    <div class="tp-cell">
+      <div class="tp-label" style="color:var(--t2)">Higher C/C*</div>
+      <div class="tp-score" id="tp2-score" style="color:var(--t2)">—</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" id="tp2-bar" style="background:var(--t2);width:0%"></div></div>
+    </div>
+    <div class="tp-cell">
+      <div class="tp-label" style="color:var(--t3)">Higher B/A</div>
+      <div class="tp-score" id="tp3-score" style="color:var(--t3)">—</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" id="tp3-bar" style="background:var(--t3);width:0%"></div></div>
+    </div>
+    <div class="tp-cell">
+      <div class="tp-label" style="color:var(--t4)">A* Challenge</div>
+      <div class="tp-score" id="tp4-score" style="color:var(--t4)">—</div>
+      <div class="tp-bar-wrap"><div class="tp-bar" id="tp4-bar" style="background:var(--t4);width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="finish-section">
+  <button class="finish-btn" onclick="showResults()">See My Final Score</button>
+</div>
+
+<div id="results-panel">
+  <div class="results-card">
+    <div class="results-score" id="res-score">—</div>
+    <div class="results-label">out of <span id="res-max">—</span> marks</div>
+    <div class="rag-bar">
+      <div class="rag-green" id="rag-green" style="width:0%"></div>
+      <div class="rag-red"   id="rag-red"   style="width:100%"></div>
+    </div>
+    <div class="results-msg" id="res-msg"></div>
+    <button class="reset-btn" onclick="resetAll()">Reset &amp; Try Again</button>
+  </div>
+</div>
+
+<script>
+const TIERS = {
+  1: { max: 24, ids: ['f1','f2','f3','f4','f5','f6','f7','f8','f9','f10','f11','f12','f13','f14'] },
+  2: { max: 21, ids: ['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12'] },
+  3: { max: 19, ids: ['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11'] },
+  4: { max: 34, ids: ['s1','s2','s3','s4','s5','s6','s7','s8'] }
+};
+const TOTAL_Q = 42;
+const MAX_MARKS = 98;
+let answered = {};
+
+const FB = {
+  f1:  { ok:'✓ A force is a push or a pull. Forces can change an object\'s speed, direction, or shape.',
+         bad:'✗ A force is a push or a pull exerted on an object. Forces can change an object\'s motion or shape.' },
+  f2:  { ok:'✓ The unit of force is the Newton (N), named after Isaac Newton.',
+         bad:'✗ Force is measured in Newtons (N).' },
+  f3:  { ok:'✓ Friction is a contact force — it requires surfaces to be touching.',
+         bad:'✗ Correct: C — Friction. Gravity, magnetism and electrostatic force all act at a distance (non-contact).' },
+  f4:  { ok:'✓ Gravity (weight) is a non-contact force — it acts between masses without touching.',
+         bad:'✗ Correct: A — Gravity. Friction, normal reaction and air resistance all require contact.' },
+  f5:  { ok:'✓ Forces can: change an object\'s speed (accelerate/decelerate), change its direction, change its shape (deform it), start or stop motion.',
+         bad:'✗ Forces can change the speed of an object, its direction of motion, or its shape (e.g. compress a spring).' },
+  f6:  { ok:'✓ Weight is caused by gravity, acts downward, and is measured in Newtons.',
+         bad:'✗ Weight is caused by gravity, acts downward (towards the centre of the Earth), and is measured in Newtons (N).' },
+  f7:  { ok:'✓ The table exerts a normal reaction force (also called the normal contact force) upward on the book.',
+         bad:'✗ Correct: B — Normal reaction force. This acts perpendicular to the surface, pushing the book upward.' },
+  f8:  { ok:'✓ Mass is the amount of matter in an object (kg). Weight is the gravitational force acting on that mass (N). Mass stays constant; weight changes with gravitational field strength.',
+         bad:'✗ Mass (kg) = amount of matter — does not change. Weight (N) = gravitational force on an object — changes with location (e.g. less on the Moon).' },
+  f9:  { ok:'✓ Balanced forces mean zero resultant force → zero acceleration. The object stays stationary OR moves at constant velocity (Newton\'s 1st Law).',
+         bad:'✗ Correct: C. Balanced forces = zero resultant = no acceleration. The object either stays at rest or continues at constant velocity.' },
+  f10: { ok:'✓ Friction opposes relative motion between surfaces. Useful: braking, walking, gripping. Problem: engine wear, energy wasted as heat.',
+         bad:'✗ Friction is a force that opposes motion between surfaces. Useful e.g. brakes, walking. Problematic e.g. energy wasted as heat in engines.' },
+  f11: { ok:'✓ W = mg = 65 × 10 = 650 N.', bad:'✗ W = mg = 65 × 10 = 650 N.' },
+  f12: { ok:'✓ a = F ÷ m = 30 ÷ 6 = 5 m/s².', bad:'✗ F = ma → a = F ÷ m = 30 ÷ 6 = 5 m/s².' },
+  f13: { ok:'✓ F = ma = 1200 × 2.5 = 3000 N.', bad:'✗ F = ma = 1200 × 2.5 = 3000 N.' },
+  f14: { ok:'✓ m = F ÷ a = 24 ÷ 4 = 6 kg.', bad:'✗ F = ma → m = F ÷ a = 24 ÷ 4 = 6 kg.' },
+
+  h1:  { ok:'✓ 1st: resultant force. 2nd: mass × acceleration (F = ma). 3rd: opposite (equal and opposite reaction).',
+         bad:'✗ 1st law: resultant force. 2nd law: mass × acceleration. 3rd law: opposite (equal and opposite).' },
+  h2:  { ok:'✓ Resultant = 40 − 15 = 25 N to the right.',
+         bad:'✗ Subtract smaller from larger: 40 − 15 = 25 N. Direction: to the right (direction of the larger force).' },
+  h3:  { ok:'✓ At terminal velocity, the resultant force is zero, so weight = air resistance.',
+         bad:'✗ Correct: D. Terminal velocity means constant speed → zero acceleration → zero resultant force → weight = air resistance.' },
+  h4:  { ok:'✓ Resultant force = 5400 − 1800 = 3600 N (right). Acceleration = F ÷ m = 3600 ÷ 900 = 4 m/s².',
+         bad:'✗ Resultant = 5400 − 1800 = 3600 N. Then a = F ÷ m = 3600 ÷ 900 = 4 m/s².' },
+  h5:  { ok:'✓ Resultant = 8000 − 5000 = 3000 N upward. a = 3000 ÷ 500 = 6 m/s².',
+         bad:'✗ Resultant = 8000 − 5000 = 3000 N upward. a = F ÷ m = 3000 ÷ 500 = 6 m/s².' },
+  h6:  { ok:'✓ By Newton\'s 3rd law: the cart exerts a force of 600 N backward on the horse (equal in magnitude, opposite in direction).',
+         bad:'✗ Newton\'s 3rd law: the cart pulls the horse backward with 600 N — equal in size, opposite in direction.' },
+  h7:  { ok:'✓ Hooke\'s Law: extension is directly proportional to force (within the elastic limit). F = ke.',
+         bad:'✗ Correct: C. Hooke\'s Law states extension ∝ force (within the elastic limit). Doubling the force doubles the extension.' },
+  h8:  { ok:'✓ F = ke → e = F ÷ k = 12 ÷ 40 = 0.3 m.',
+         bad:'✗ Rearrange F = ke: e = F ÷ k = 12 ÷ 40 = 0.3 m.' },
+  h9:  { ok:'✓ P = F ÷ A = 200 ÷ 0.05 = 4000 Pa.',
+         bad:'✗ P = F ÷ A = 200 ÷ 0.05 = 4000 Pa (Pascals).' },
+  h10: { ok:'✓ The SI unit of pressure is the Pascal (Pa), equivalent to N/m².',
+         bad:'✗ Correct: D — Pascal (Pa = N/m²). It equals one Newton per square metre.' },
+  h11: { ok:'✓ P = hρg = 4 × 1000 × 10 = 40 000 Pa.',
+         bad:'✗ P = hρg = 4 × 1000 × 10 = 40 000 Pa.' },
+  h12: { ok:'✓ F = ke. Spring constant k is in N/m. Beyond the elastic limit, the spring will not return to its original length.',
+         bad:'✗ Hooke\'s Law: F = ke. k is measured in N/m. Beyond the elastic limit, the spring is permanently deformed and won\'t return to its original shape.' },
+
+  a1:  { ok:'✓ Moment = force × perpendicular distance from the pivot. Unit: Newton metre (N m).',
+         bad:'✗ Moment = force × perpendicular distance from pivot. Unit: Newton metre (N m). It is the turning effect of a force.' },
+  a2:  { ok:'✓ Moment = F × d = 25 × 0.3 = 7.5 N m.',
+         bad:'✗ Moment = F × d = 25 × 0.3 = 7.5 N m.' },
+  a3:  { ok:'✓ Anticlockwise moment = 60 × 2 = 120 N m. For balance: F × 1.5 = 120 → F = 120 ÷ 1.5 = 80 N.',
+         bad:'✗ Anticlockwise moment = 60 × 2 = 120 N m. For equilibrium: F × 1.5 = 120 → F = 80 N.' },
+  a4:  { ok:'✓ The principle of moments: for equilibrium, total clockwise moments = total anticlockwise moments.',
+         bad:'✗ Correct: C. Principle of moments: total clockwise moments = total anticlockwise moments (about any pivot).' },
+  a5:  { ok:'✓ W = Fd = 50 × 8 = 400 J.',
+         bad:'✗ W = Fd = 50 × 8 = 400 J. Work done is measured in Joules.' },
+  a6:  { ok:'✓ P = W ÷ t = 9000 ÷ 30 = 300 W.',
+         bad:'✗ P = W ÷ t = 9000 ÷ 30 = 300 W (Watts).' },
+  a7:  { ok:'✓ Ek = ½mv² = ½ × 1200 × 400 = 240 000 J (240 kJ).',
+         bad:'✗ Ek = ½mv² = ½ × 1200 × 20² = ½ × 1200 × 400 = 240 000 J.' },
+  a8:  { ok:'✓ Ep = mgh = 4 × 10 × 6 = 240 J.',
+         bad:'✗ Ep = mgh = 4 × 10 × 6 = 240 J.' },
+  a9:  { ok:'✓ Ep = mgh = 0.5 × 10 × 10 = 50 J. All converts to Ek: ½mv² = 50 → v² = 200 → v = √200 = 14.1 m/s.',
+         bad:'✗ Ep gained = mgh = 0.5 × 10 × 10 = 50 J. At ground: Ek = 50 J → ½mv² = 50 → v² = 200 → v = √200 ≈ 14.1 m/s.' },
+  a10: { ok:'✓ Efficiency = 350 ÷ 500 = 0.7 (70%). A — correct.',
+         bad:'✗ Correct: A. Efficiency = useful output ÷ total input = 350 ÷ 500 = 0.7 (70%).' },
+  a11: { ok:'✓ Work done: Joules (J). Power: Watts (W). Kinetic energy depends on mass and speed (v).',
+         bad:'✗ Work done → Joules (J). Power → Watts (W). Kinetic energy depends on mass and speed (Ek = ½mv²).' },
+
+  s1:  { ok:'✓ (i) a = (24−0) ÷ 12 = 2 m/s². (ii) F = ma = 900 × 2 = 1800 N. (iii) Friction = driving force − resultant = 2800 − 1800 = 1000 N.',
+         bad:'✗ (i) a = Δv ÷ t = 24 ÷ 12 = 2 m/s². (ii) Resultant F = ma = 900 × 2 = 1800 N. (iii) Friction = 2800 − 1800 = 1000 N.' },
+  s2:  { ok:'✓ (i) v²=u²+2as: 0=900−2a(75) → a=6 m/s². (ii) F=ma=1500×6=9000 N. (iii) W=Fd=9000×75=675 000 J.',
+         bad:'✗ (i) 0=30²+2a(75) → a=6 m/s². (ii) F=1500×6=9000 N. (iii) W=Fd=9000×75=675 000 J.' },
+  s3:  { ok:'✓ Anticlockwise (left weight): 120×2=240 N m. Clockwise (right weight): 80×(6−2)=80×4=320 N m. Not balanced — clockwise exceeds anticlockwise by 80 N m. An extra 40 N anticlockwise force at 2 m from pivot (on the right side), or other valid arrangement.',
+         bad:'✗ Anticlockwise: 120×2=240 N m. Clockwise: 80×4=320 N m. Difference=80 N m clockwise. Need extra 80 N m anticlockwise — e.g. 40 N at 2 m from pivot on the left of balance.' },
+  s4:  { ok:'✓ Correct. F=ma → a=F/m. If mass doubles to 2m: a=F/(2m)=half the original acceleration. The claim is correct.',
+         bad:'✗ F=ma → a=F/m. With mass doubled: a=F/(2m)=a/2. Acceleration halves. The student\'s claim is correct.' },
+  s5:  { ok:'✓ A thin needle has a smaller cross-sectional area. For the same force, P=F/A means a smaller area gives greater pressure. Greater pressure allows the needle to penetrate skin more easily.',
+         bad:'✗ P=F/A. Thin needle → smaller area → for the same force, pressure is greater → penetrates more easily.' },
+  s6:  { ok:'✓ Point X is the elastic limit (or limit of proportionality) — beyond this, extension is no longer proportional to force and the spring will not return to its original length.',
+         bad:'✗ Correct: C. Point X is the elastic limit. Before X: F ∝ extension (Hooke\'s Law applies). After X: the spring is permanently deformed.' },
+  s7:  { ok:'✓ (i) Ep=mgh=70×10×50=35 000 J. (ii) Total work=P×t=600×200=120 000 J. (iii) Efficiency=35 000÷120 000=0.292 (29.2%).',
+         bad:'✗ (i) Ep=mgh=70×10×50=35 000 J. (ii) W=Pt=600×200=120 000 J. (iii) Efficiency=35 000÷120 000≈0.29 (29%).' },
+  s8:  { ok:'✓ Equipment: spring, ruler, masses/weights, clamp stand. Measure: force (weight of masses) and extension (ruler). Plot force vs extension graph — straight line through origin confirms Hooke\'s Law. Elastic limit = point where line curves.',
+         bad:'✗ Equipment: spring, ruler, known masses. Add masses one at a time, measure extension each time. Plot F vs extension. A straight line through origin = Hooke\'s Law verified. The elastic limit is where the line starts to curve.' }
+};
+
+function getTier(qId){
+  if(qId.startsWith('f')) return 1;
+  if(qId.startsWith('h')) return 2;
+  if(qId.startsWith('a')) return 3;
+  if(qId.startsWith('s')) return 4;
+  return 0;
+}
+
+function updateLiveScore(){
+  const done=Object.keys(answered).length;
+  document.getElementById('live-score').textContent=done+' / '+TOTAL_Q+' answered';
+  updateTierBars();
+}
+
+function updateTierBars(){
+  for(let t=1;t<=4;t++){
+    let earned=0;
+    TIERS[t].ids.forEach(id=>{if(answered[id])earned+=answered[id].marks;});
+    const max=TIERS[t].max;
+    const pct=max>0?Math.round(earned/max*100):0;
+    const el=document.getElementById('tp'+t+'-score');
+    const bar=document.getElementById('tp'+t+'-bar');
+    if(el)el.textContent=earned+'/'+max;
+    if(bar)bar.style.width=pct+'%';
+  }
+}
+
+function checkShort(qId,keywords){
+  const input=document.getElementById(qId+'-input');
+  const fb=document.getElementById(qId+'-fb');
+  const card=document.getElementById('card-'+qId);
+  if(answered[qId])return;
+  const val=input.value.toLowerCase().trim();
+  const correct=keywords.some(kw=>val.includes(kw.toLowerCase()));
+  input.disabled=true;
+  answered[qId]={marks:correct?1:0};
+  updateLiveScore();
+  markCard(card,correct);
+  showFeedback(fb,correct,FB[qId].ok,FB[qId].bad);
+  disableCheck(qId);
+}
+
+function checkMCQ(qId,chosen,correct){
+  if(answered[qId])return;
+  const opts=document.querySelectorAll('#opts-'+qId+' button');
+  opts.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===chosen)b.classList.add('wrong');
+  });
+  const isCorrect=chosen===correct;
+  const card=document.getElementById('card-'+qId);
+  answered[qId]={marks:isCorrect?1:0};
+  updateLiveScore();
+  markCard(card,isCorrect);
+  const fb=document.getElementById(qId+'-fb');
+  showFeedback(fb,isCorrect,FB[qId].ok,FB[qId].bad);
+}
+
+function checkFill(qId,answers){
+  if(answered[qId])return;
+  let correct=0;
+  answers.forEach((ans,i)=>{
+    const letter=String.fromCharCode(97+i);
+    const el=document.getElementById('blank-'+qId+letter);
+    if(!el)return;
+    const val=el.value.trim().toLowerCase();
+    const isC=val===ans.toLowerCase()||isNearNumber(val,ans)||val.includes(ans.toLowerCase());
+    el.disabled=true;
+    el.classList.add(isC?'correct':'wrong');
+    if(isC)correct++;
+  });
+  const allCorrect=correct===answers.length;
+  const card=document.getElementById('card-'+qId);
+  answered[qId]={marks:correct};
+  updateLiveScore();
+  markCard(card,allCorrect);
+  const fb=document.getElementById(qId+'-fb');
+  showFeedback(fb,allCorrect,FB[qId].ok,FB[qId].bad);
+  disableCheck(qId);
+}
+
+function checkCalc(qId,expected,tolerance){
+  const input=document.getElementById(qId+'-input');
+  const fb=document.getElementById(qId+'-fb');
+  const card=document.getElementById('card-'+qId);
+  if(answered[qId])return;
+  const text=input.value;
+  const nums=text.match(/-?\d+\.?\d*/g);
+  let correct=false;
+  if(nums)correct=nums.some(n=>Math.abs(parseFloat(n)-expected)<=tolerance);
+  input.disabled=true;
+  answered[qId]={marks:correct?2:0};
+  updateLiveScore();
+  markCard(card,correct);
+  showFeedback(fb,correct,FB[qId].ok,FB[qId].bad);
+  disableCheck(qId);
+}
+
+function checkCalcMulti(qId,expecteds,tolerances){
+  const input=document.getElementById(qId+'-input');
+  const fb=document.getElementById(qId+'-fb');
+  const card=document.getElementById('card-'+qId);
+  if(answered[qId])return;
+  const text=input.value;
+  const nums=(text.match(/-?\d+\.?\d*/g)||[]).map(parseFloat);
+  let found=0;
+  expecteds.forEach((exp,i)=>{
+    const tol=tolerances[i];
+    if(nums.some(n=>Math.abs(n-exp)<=tol))found++;
+  });
+  const allFound=found===expecteds.length;
+  input.disabled=true;
+  answered[qId]={marks:allFound?2:(found>0?1:0)};
+  updateLiveScore();
+  markCard(card,allFound);
+  showFeedback(fb,allFound,FB[qId].ok,FB[qId].bad);
+  disableCheck(qId);
+}
+
+function isNearNumber(val,expected){
+  const n=parseFloat(val),e=parseFloat(expected);
+  return !isNaN(n)&&!isNaN(e)&&Math.abs(n-e)<=1;
+}
+function markCard(card,correct){
+  card.classList.remove('answered-correct','answered-wrong');
+  card.classList.add(correct?'answered-correct':'answered-wrong');
+}
+function showFeedback(el,correct,okMsg,badMsg){
+  el.className='feedback show'+(correct?'':' wrong');
+  el.innerHTML=correct?okMsg:badMsg;
+}
+function disableCheck(qId){
+  const btn=document.querySelector('#card-'+qId+' .check-btn');
+  if(btn)btn.disabled=true;
+}
+
+function showResults(){
+  let totalMarks=0;
+  Object.values(answered).forEach(v=>totalMarks+=v.marks);
+  const pct=Math.round(totalMarks/MAX_MARKS*100);
+  document.getElementById('res-score').textContent=totalMarks;
+  document.getElementById('res-max').textContent=MAX_MARKS+' marks';
+  document.getElementById('rag-green').style.width=pct+'%';
+  document.getElementById('rag-red').style.width=(100-pct)+'%';
+  const names=['Foundation','Higher C/C*','Higher B/A','A* Challenge'];
+  let tierBreak='';
+  for(let t=1;t<=4;t++){
+    let earned=0;
+    TIERS[t].ids.forEach(id=>{if(answered[id])earned+=answered[id].marks;});
+    tierBreak+=`${names[t-1]}: ${earned}/${TIERS[t].max}   `;
+  }
+  let msg='';
+  if(pct>=85)      msg='🚀 Outstanding! You\'re demonstrating A* level understanding of Forces across all tiers.';
+  else if(pct>=70) msg='⭐ Excellent — strong across Foundation and Higher. Target the A* multi-step questions next.';
+  else if(pct>=55) msg='👍 Good work. Solid recall of definitions and basic F = ma. Practise moments, work done and energy next.';
+  else if(pct>=40) msg='📐 Building well. Revisit Newton\'s laws and the key formulae, then retry the calculations.';
+  else             msg='📖 Keep going. Start with definitions and F = ma, then build up to Hooke\'s Law and moments.';
+  document.getElementById('res-msg').innerHTML=msg+'<br><br><small style="color:var(--muted)">'+tierBreak.trim()+'</small>';
+  document.getElementById('results-panel').style.display='block';
+  document.getElementById('results-panel').scrollIntoView({behavior:'smooth'});
+}
+
+function resetAll(){
+  answered={};
+  updateLiveScore();
+  document.getElementById('results-panel').style.display='none';
+  document.querySelectorAll('.answer-input').forEach(el=>{el.value='';el.disabled=false;});
+  document.querySelectorAll('.blank').forEach(el=>{el.value='';el.disabled=false;el.className='blank';});
+  document.querySelectorAll('.option-btn').forEach(el=>{el.disabled=false;el.className='option-btn';});
+  document.querySelectorAll('.check-btn').forEach(el=>el.disabled=false);
+  document.querySelectorAll('.feedback').forEach(el=>{el.className='feedback';el.innerHTML='';});
+  document.querySelectorAll('.card').forEach(el=>el.classList.remove('answered-correct','answered-wrong'));
+  for(let t=1;t<=4;t++){
+    const s=document.getElementById('tp'+t+'-score');
+    const b=document.getElementById('tp'+t+'-bar');
+    if(s)s.textContent='—';
+    if(b)b.style.width='0%';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
